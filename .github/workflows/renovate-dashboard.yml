@@ -1,0 +1,18 @@
+# Managed by EPFL-CePro/CePro-Active (renovate/dashboard-caller.yml): edit it there, not here.
+# When a checkbox is ticked in this repository's Dependency Dashboard, run Renovate on it right away.
+name: Renovate dashboard
+
+on:
+  issues:
+    types: [edited]
+
+permissions: {}
+
+jobs:
+  trigger:
+    if: >-
+      github.event.issue.title == 'Dependency Dashboard' &&
+      github.event.changes.body &&
+      github.event.sender.type != 'Bot'
+    uses: EPFL-CePro/CePro-Active/.github/workflows/renovate-dashboard.yml@main
+    secrets: inherit
